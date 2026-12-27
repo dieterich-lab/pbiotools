@@ -156,7 +156,7 @@ def read_df(filename, filetype="AUTO", sheet=None, **kwargs):
     if filetype == "csv":
         df = pd.read_csv(filename, **kwargs)
     elif filetype == "excel":
-        df = pd.read_excel(filename, sheetname=sheet, **kwargs)
+        df = pd.read_excel(filename, sheet_name=sheet, **kwargs)
     elif filetype == "hdf5":
         df = pd.read_hdf(filename, key=sheet, **kwargs)
     else:
@@ -254,10 +254,10 @@ def write_df(
 
     elif filetype == "excel":
         with pd.ExcelWriter(out) as out:
-            df.to_excel(out, sheet[:31], **kwargs)
+            df.to_excel(out, sheet_name=sheet[:31], **kwargs)
 
     elif filetype == "excel_writer":
-        df.to_excel(out, sheet[:31], **kwargs)
+        df.to_excel(out, sheet_name=sheet[:31], **kwargs)
 
     elif filetype == "hdf5":
         df.to_hdf(out, sheet, **kwargs)
